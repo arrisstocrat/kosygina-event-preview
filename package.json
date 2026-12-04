@@ -1,0 +1,13 @@
+{
+  "name": "kosygina-event-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build main.js --outfile interactive.js --format iife --minify",
+    "audio": "node generate-audio.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  }
+}
