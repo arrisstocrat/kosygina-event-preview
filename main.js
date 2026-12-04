@@ -44,7 +44,7 @@ function setupNavigation() {
     const paused = ticker.classList.toggle('paused');
     pause.setAttribute('aria-pressed', String(paused));
     pause.setAttribute('aria-label', paused ? 'Продолжить бегущую строку' : 'Приостановить бегущую строку');
-    pause.textContent = paused ? '▶' : 'Ⅱ';
+    pause.querySelector('.icon').dataset.icon = paused ? 'play' : 'pause';
   });
 }
 
@@ -363,8 +363,8 @@ function setupPlayer() {
   toggle.addEventListener('click', () => { if (audio.paused) play(); else audio.pause(); });
   byId('player-next').addEventListener('click', () => select(index+1,!audio.paused));
   byId('player-prev').addEventListener('click', () => select(index-1,!audio.paused));
-  audio.addEventListener('play', () => { player.classList.add('playing'); toggle.textContent='Ⅱ'; toggle.setAttribute('aria-label','Приостановить музыку'); });
-  audio.addEventListener('pause', () => { player.classList.remove('playing'); toggle.textContent='▶'; toggle.setAttribute('aria-label','Воспроизвести музыку'); });
+  audio.addEventListener('play', () => { player.classList.add('playing'); toggle.querySelector('.icon').dataset.icon='pause'; toggle.setAttribute('aria-label','Приостановить музыку'); });
+  audio.addEventListener('pause', () => { player.classList.remove('playing'); toggle.querySelector('.icon').dataset.icon='play'; toggle.setAttribute('aria-label','Воспроизвести музыку'); });
   audio.addEventListener('timeupdate',update);
   audio.addEventListener('loadedmetadata',update);
   audio.addEventListener('ended',() => select(index+1,true));
